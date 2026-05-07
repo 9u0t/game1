@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>敲瓶子小游戏</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.14/dist/vue.min.js"></script>
+    <style>
+        #bottle{
+            width:150px;                
+            height: 500px;             
+            margin: 0 auto;            
+            background: url(001.png) center no-repeat;   
+            background-size: 80%;        
+        }
+        #bottle.burst{
+            background-image:url(002.png);     
+        }
+        #state{
+            color: red;                        
+            text-align: center;                 
+            font-size: 20px;
+            margin: 10px 0;
+        }
+        #bottle-health{
+            width:200px;                     
+            border: 2px solid #000;             
+            margin: 0 auto 20px auto;           
+        }
+        #bottle-health div{
+            height:10px;                      
+            background: #dc2b57; 
+            transition: width 0.3s;             
+        }
+        #controls{
+            width: 200px;                     
+            margin: 0 auto;                    
+            text-align: center;
+        }
+        #controls button{
+            margin: 0 10px;                 
+            padding: 5px 15px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <div id="bottle" :class="{ burst: boole }"></div>
+    <div id="state">{{ state }}</div>
+    <div id="bottle-health">
+        <div :style="{width: health + '%' }"></div>
+    </div>
+    <div id="controls">
+        <button @click="beat" v-show="!boole">敲瓶子</button>
+        <button @click="restart">重新开始</button>
+    </div>
+</div>
+
+<script>
+    new Vue({
+        el: '#app',
+        data:{
+            health: 100,
+            boole: false,
+            state: ""
+        },
+        methods:{
+            beat: function () {
+                if(this.boole) return;
+                this.health -= 10;
+                if (this.health <= 0){
+                    this.health = 0;
+                    this.boole = true;
+                    this.state = "瓶子被敲碎了";
+                }else{
+                    this.state = "剩余耐久度：" + this.health + "%";
+                }
+            },
+            restart: function(){
+                this.health = 100;
+                this.boole = false;
+                this.state = "";
+            }
+        }
+    })
+</script>
+</body>
+</html>
